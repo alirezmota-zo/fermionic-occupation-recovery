@@ -1,0 +1,510 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\DeclareMathSizes{10.95}{10.95}{8}{6}
+\DeclareMathSizes{10}{10}{8}{6}
+\DeclareMathSizes{9}{10}{8}{6}
+\DeclareMathSizes{12}{10.95}{8}{6}
+\DeclareFontFamily{OML}{lmm}{\skewchar\font127}
+\DeclareFontShape{OML}{lmm}{m}{it}{<->lmmi10}{}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathcal E}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\id}{\mathbb I}
+\newcommand{\wedgeM}{\bigwedge}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\title{Fermionic Gaussian entanglement from a single occupation basis:\\
+signed-count reconstruction and sharp statistical limits}
+\author{Ali Reza Motavalli\thanks{Independent researcher.}}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a number-conserving fermionic Gaussian state, we show that the partial-time-reversal logarithmic negativity of any bipartition is determined by a signed charge histogram obtained from ordinary occupation measurements in a single fixed basis. The reconstruction is a real-rooted polynomial formula, requiring at most $m+1$ signed coefficient expectations for $m$ modes; it needs neither covariance tomography nor interferometric probes. We relate this formula explicitly to the prior twisted characteristic polynomial of Matsuda and Gong. Our principal statistical result is the sharp fixed-mode minimax rate: with $N$ independent copies and ideal occupation readout, expected absolute error is of order $N^{-1/m}$ for every nontrivial cut. More generally, under known independent invertible binary readout channels, the rate is $N^{-1/(m+R)}$, where $R$ is the larger of two cut-dependent counts of sites whose readout randomizes the corresponding pure occupation baseline. This includes $N^{-1/(m+\max(m_A,m_B))}$ under strict one-sided loss and $N^{-1/(2m)}$ when both errors occur at every site. The upper bounds use a count-law Hellinger modulus and a complementary-minor inequality; matching lower bounds use signed cycles invisible to all proper occupation marginals. Direct floored polynomial integral estimators attain the mixed and pure rates without covariance fitting and admit deterministic quadrature. The mixed estimator has an explicit dimension-uniform prefactor and is robust to small supplied calibration errors. Under a fixed-particle-number pure Slater promise we give the sharp rate $N^{-1/[2(r+B_*)]}$ with $r$ the active cut particle rank and $B_*$ a two-sided bottleneck count of noisy sites, including $N^{-1/(2r)}$ for ideal readout. For nontrivial particle number, pure-state identification survives erasures exactly when they are all on one side of the cut. In contrast, paired Gaussian states can have identical occupation distributions and different negativities even for two modes.
+\end{abstract}
+
+\section{Measurement model and principal results}
+
+Let $m\geq2$ be the number of fermionic modes and $A|B$ a nontrivial bipartition of those modes, with sizes $m_A,m_B$. We use the fermionic logarithmic negativity
+\[
+\E(\rho)=\log\|\rho^{R_A}\|_1,
+\]
+where $\|M\|_1=\tr\sqrt{M^*M}$ is the trace norm and $R_A$ is the partial time reversal (PTR) of Shapourian, Shiozaki and Ryu \cite{SSR}. This is not the ordinary occupation-basis matrix partial transpose. All logarithms are natural. A number-conserving Gaussian state is specified by its one-particle matrix $C$, $C_{ij}=\tr(\rho a_j^\dagger a_i)$, with $0\le C\le I$. An ordinary shot measures the occupation vector $(n_1,\ldots,n_m)\in\{0,1\}^m$, without changing the basis. In the ideal experiment, shots are independent and identically distributed. In the calibrated experiment, each bit is subsequently passed through a known independent binary classical channel. The target remains the negativity of the original state.
+
+Set $N_A=\sum_{i\in A}n_i$, $N_B=\sum_{i\in B}n_i$, and define the signed charge histogram by
+\begin{equation}\label{eq:signed}
+ K=N_A+m_B-N_B,\qquad S=(-1)^{m_B-N_B},\qquad
+ F(z)=\mathbb E[S z^K].
+\end{equation}
+This record takes at most $2(m+1)$ values; its signed polynomial has at most $m+1$ coefficients. The individual occupations may be retained to evaluate different cuts, but are unnecessary for a predetermined cut in the ideal experiment.
+
+\begin{theorem}[Finite count reconstruction]\label{thm:exact}
+Let $P_A,P_B$ be the site projections, $J=P_B-P_A$, $X=C-P_A$, $Y=P_B-C$. The polynomial in \eqref{eq:signed} satisfies
+\begin{equation}\label{eq:pencil}
+ F(z)=\det(JX-zY).
+\end{equation}
+Its finite roots are real (with degree dropping only at the boundary). If $0<C<I$ and $\lambda_1,\ldots,\lambda_m$ are its roots, then
+\begin{equation}\label{eq:root}
+ \E(\rho)=\log\left(|\det Y|\prod_{j=1}^m(1+|\lambda_j|)\right).
+\end{equation}
+At the boundary the same statement holds using homogeneous linear factors, including roots at infinity, with the factor norm defined in Section~\ref{sec:formula}. Equivalently, for every $0\le C\le I$,
+\begin{equation}\label{eq:int}
+ \E(\rho)=\frac{2}{\pi}\int_0^\infty\frac{\log|F(-it)|}{1+t^2}\,dt.
+\end{equation}
+\end{theorem}
+
+In particular, covariance matrices with the same occupation law necessarily have the same PTR negativity across every cut. No classification of their principal-minor equivalence classes is required. Theorem~\ref{thm:exact} is an operational polynomial reformulation of the prior twisted spectral polynomial \cite{MG}, not a claim of discovery of that spectral determinant.
+
+For calibrated readout, let $\alpha_i=\Pr(y_i=1\mid n_i=0)$ be the false-positive probability and $\beta_i=\Pr(y_i=0\mid n_i=1)$ the false-negative probability. If $\alpha_i+\beta_i>1$, interchange the two output labels at site $i$; after this known relabeling every invertible channel satisfies $\alpha_i+\beta_i<1$. Define
+\begin{align*}
+ r_A&=\#\{i\in A:\beta_i>0\}+\#\{i\in B:\alpha_i>0\},\\
+ r_B&=\#\{i\in B:\beta_i>0\}+\#\{i\in A:\alpha_i>0\},
+ \qquad R=\max(r_A,r_B).
+\end{align*}
+Ideal sites have $\alpha_i=\beta_i=0$. Deterministic flips become ideal after relabeling.
+
+\begin{theorem}[Sharp minimax rate]\label{thm:rate}
+For fixed $m$ and nontrivial cut, if all the calibrated channels are invertible and known, the minimax expected absolute error for estimating the source PTR negativity from $N$ independent readout vectors satisfies
+\begin{equation}\label{eq:rate}
+ \inf_{\widehat\E}\sup_{0\le C\le I}
+ \mathbb E_C|\widehat\E-\E(C)|\asymp N^{-1/(m+R)}.
+\end{equation}
+The comparison constants may depend on $m$, the cut and the fixed channels. In the ideal case the upper bound uses only the histogram \eqref{eq:signed}; the lower bound holds even when all individual occupations are retained. If any channel is noninvertible, universal identification fails.
+\end{theorem}
+
+The ideal rate is $N^{-1/m}$, not a root-$N$ rate in general. Strict one-sided loss at every site gives $R=\max(m_A,m_B)$, whereas strict invertible two-sided errors at every site give $R=m$. Theorem~\ref{thm:pure} below gives the sharper pure-state rates, and Section~\ref{sec:explicit} provides an explicit finite-arithmetic estimator for the mixed class. The theorem concerns a specified classical observation model, not a lower bound for arbitrary quantum measurement or collective tomography. Existing tomography results \cite{Rubin1,Rubin2} estimate the entire Gaussian state under different measurement restrictions. We instead estimate a single nonlinear entanglement functional from occupation data alone.
+
+\subsection{Relation to earlier spectral and counting results}
+The prior twisted characteristic polynomial of Matsuda and Gong \cite{MG}, Eqs.~(4)--(5), determines the PTR trace norm for general fermionic Gaussian states from a transformed covariance determinant. In the number-conserving sector the Majorana covariance splits into the sectors $H=2C-I$ and $-H^T$ after a sitewise complex basis change. Define its one-sector determinant
+\[
+ T(\lambda)=\lambda^{m_A}\det(H+\lambda^{-1}P_A-\lambda P_B).
+\]
+For $\lambda=(z-1)/(z+1)$, direct row factorization of \eqref{eq:pencil} yields
+\begin{equation}\label{eq:mobius}
+ T(\lambda)=\frac{2^m}{(z+1)^m}F(z).
+\end{equation}
+Thus the spectral basis for Theorem~\ref{thm:exact} is established prior work; the signed histogram is its classical count representation via full counting statistics \cite{Klich,IS}. Tang \cite{Tang} obtained charge-correlator expansions for R\'{e}nyi PTR negativity in charge-conserving free fermions, and reported a restriction of the replica-limit method for logarithmic negativity to translationally invariant systems. Our finite formula does not require a replica continuation or translational invariance. The main additional results are the cut-specific compression and the statistical inverse and matching minimax bounds of Theorem~\ref{thm:rate}, including arbitrary fixed calibrated site errors. Principal-minor equivalence itself has been characterized in general matrix settings \cite{CGGR}; our result bypasses that reconstruction problem.
+
+\section{The signed polynomial identity}\label{sec:formula}
+
+For a square matrix $L$ let $\Lambda(L)=\bigoplus_{k=0}^m\wedge^k L$ act on the fermionic Fock space. The standard exterior-algebra trace identity is
+$\tr\Lambda(L)=\det(I+L)$.
+For $0<C<I$, diagonalization into independent Bernoulli occupations gives the normalized Gaussian density
+\begin{equation}\label{eq:gauss}
+ \rho_C=\det(I-C)\Lambda(C(I-C)^{-1}).
+\end{equation}
+The same expression for a complex matrix $C'$ with invertible $I-C'$ is a normalized, possibly nonpositive Gaussian operator: the trace identity gives normalization; inserting occupation test factors and differentiating the resulting determinant (or algebraically extending the Wick identities from diagonalizable matrices) gives the covariance $C'$ and Wick expectations. These determine the operator since the Majorana monomials span the matrix algebra.
+
+Write $D=iP_A+P_B$. In the Majorana convention of \cite{SSR}, PTR multiplies a monomial by $i$ for each participating Majorana in $A$. Distinct Majorana monomials are trace-orthogonal, and the monomial phases preserve the Wick pair expansion. Multiplying both Majoranas of each site by the same phase preserves the number-conserving structure: off-diagonal $a_j^\dagger a_i$ terms acquire $D_{ii}D_{jj}$, and diagonal $a_i^\dagger a_i-1/2$ terms acquire $D_{ii}^2$. Thus the complex correlation of the PTR is
+\[
+ C_R=I/2+D(C-I/2)D=DXD,\qquad I-C_R=DYD.
+\]
+Both $X,Y$ are Hermitian and $X+Y=J$. For interior $C$, the $A$-block of $Y$ is negative definite and its $B$-block positive definite, so its Schur complement is invertible. Hence Eq.~\eqref{eq:gauss} applies to $C_R$. Since $\Lambda(L)^*\Lambda(L)=\Lambda(L^*L)$, its singular values are products of subsets of the one-body singular values. The identities above give
+\begin{equation}\label{eq:norm}
+ \|\rho^{R_A}\|_1=|\det Y|\prod_{j=1}^m(1+\sigma_j(XY^{-1})).
+\end{equation}
+
+The ordinary generating identity for occupation data is
+\begin{equation}\label{eq:fcs}
+ \mathbb E[z_A^{N_A}z_B^{N_B}]=\det(I-C+Z C),\quad
+ Z=z_A P_A+z_B P_B,
+\end{equation}
+following from the exterior trace identity or Wick expansion into principal minors. In \eqref{eq:signed} set $Z=zP_A-z^{-1}P_B$ and multiply the rows by $P_A-zP_B$. This gives the polynomial identity
+\begin{align}
+ F(z)&=(-1)^{m_B}z^{m_B}\det(I-C+(zP_A-z^{-1}P_B)C)\nonumber\\
+ &=\det(P_A-zP_B+(zI+J)C)=\det(JX-zY).\label{eq:row}
+\end{align}
+For interior $C$ the right side is $\det(Y)\det(Y^{-1}-J-zI)$, since $JXY^{-1}=Y^{-1}-J$ is Hermitian. Its eigenvalues are the real roots of $F$, and their absolute values are the singular values of $XY^{-1}$ (left multiplication by $J$ is unitary). This proves \eqref{eq:root} by \eqref{eq:norm}.
+
+The absolute degree-$m$ coefficient is $|\det Y|=|[z^m]F|=\Pr(K=m)$, since at $K=m$ the sign is $(-1)^{m_B}$. This also holds when the leading coefficient vanishes. For boundary $C$, approximate by $C_\varepsilon=(1-2\varepsilon)C+\varepsilon I$. Wick-polynomial density entries, occupation probabilities, PTR and trace norms are continuous. Homogenize $F$ to the degree-$m$ polynomial $\det(JX s-Yz)$. Its real linear factors can each be normalized to $|a|+|b|=1$ for a factor $as+bz$. In the interior, the overall scalar has magnitude $\exp\E$ by \eqref{eq:root}. The compactness of normalized factors and continuity give the same statement at the boundary, allowing constant factors in the univariate polynomial (roots at infinity). The factorization and normalized scalar magnitude are unique up to signs and ordering; the polynomial is nonzero by the lower bound proved below. Thus this is a well-defined exact finite reconstruction even when $Y$ is singular.
+
+\section{A quantitative count-law inverse}
+
+For $t>0$ set $H(t)=F(-it)$ and let $U(t)=\mathbb E[t^{2K}]$. The signed pencil gives the first of the next two identities, and row multiplication by $P_A+t^2P_B$ in \eqref{eq:fcs} gives the second:
+\begin{equation}\label{eq:pair}
+ |H(t)|^2=\det(X^2+t^2Y^2),\qquad U(t)=\det[J(X+t^2Y)].
+\end{equation}
+For example, in the interior the first follows by factoring $\det(Y)^2\det((Y^{-1}-J)^2+t^2I)$ and multiplying on both sides by $Y$. Polynomial continuity extends both identities to the boundary.
+
+\begin{lemma}[Determinant modulus]\label{lem:bounds}
+For every physical $C$ and $t>0$,
+\[
+ |H(t)|\ge \left(\frac{t}{\sqrt{1+t^2}}\right)^m,
+ \qquad U(t)\le(1+t^2)^{m/2}|H(t)|.
+\]
+\end{lemma}
+\begin{proof}
+The exact square completion
+\begin{equation}\label{eq:square}
+ X^2+t^2Y^2=(1+t^2)\left(X-\frac{t^2}{1+t^2}J\right)^2+
+ \frac{t^2}{1+t^2}I
+\end{equation}
+uses $X+Y=J$ and $J^2=I$. The first bound follows from the determinant. Moreover
+\[
+ (1+t^2)(X^2+t^2Y^2)-(X+t^2Y)^2=t^2(X-Y)^2\ge0.
+\]
+Determinant monotonicity on positive semidefinite matrices, followed by a square root, gives the second inequality using \eqref{eq:pair}.
+\end{proof}
+
+The elementary identity
+\[
+ \frac1\pi\int_0^\infty\frac{\log(\lambda^2+t^2)}{1+t^2}\,dt=\log(1+|\lambda|)
+\]
+follows by differentiation for $|\lambda|>0$ and evaluation at zero by $t\mapsto1/t$. Applying it to \eqref{eq:root}, using $\int_0^\infty (1+t^2)^{-1}dt=\pi/2$, proves \eqref{eq:int} in the interior: the constant factor contributes exactly $\log|\det Y|$, since its integral is multiplied by $(2/\pi)(\pi/2)=1$. At the boundary Lemma~\ref{lem:bounds} and $|H(t)|\le\max(1,t^m)$ bound the integrand by an integrable logarithm near each endpoint, giving dominated convergence. In particular $F$ is nonzero since $|H(1)|\ge2^{-m/2}$.
+
+\subsection{The ideal Hellinger modulus}
+
+Use $h(p,q)=\|\sqrt p-\sqrt q\|_2$ for classical laws. For ideal signed-charge laws $p,q$ the Cauchy--Schwarz inequality gives
+\[
+ |H_p(t)-H_q(t)|\le h(p,q)\sqrt{2(U_p(t)+U_q(t))}.
+\]
+Writing $a=|H_p(t)|$, $b=|H_q(t)|$, Lemma~\ref{lem:bounds} implies
+\[
+ |\sqrt a-\sqrt b|\le\sqrt2 h(p,q)(1+t^2)^{m/4}.
+\]
+Consequently for $0<t\le1$,
+\begin{equation}\label{eq:logideal}
+ |\log a-\log b|\le2\log(1+C_m h(p,q)t^{-m/2}).
+\end{equation}
+For the tail $t\ge1$, interchange $A,B$ and $t\mapsto1/t$. The cut reversal transforms $K$ into $m-K$ and $S$ into $(-1)^{m_A+K}S$, preserving Hellinger distance. The two logarithmic differences are identical under this reversal, since the common $m\log t$ cancels. Integrating \eqref{eq:logideal} in \eqref{eq:int} gives $|\E(p)-\E(q)|\le C'_m h^{2/m}$ for $m>2$: scaling $t=h^{2/m}u$ reduces the integral to $\int_0^\infty\log(1+C_m u^{-m/2})du<\infty$.
+
+For $m=2$ an exact formula avoids the endpoint logarithm. Writing $p_{ab}$ for the two occupation probabilities,
+\[
+ F(z)=p_{01}+(p_{11}-p_{00})z-p_{10}z^2,
+\quad
+ e^{\E}=p_{01}+p_{10}+\sqrt{(p_{11}-p_{00})^2+4p_{01}p_{10}} .
+\]
+The latter follows from the opposite-sign roots and extends by continuity. Its square-root term is the Euclidean norm of $(p_{11}-p_{00},2\sqrt{p_{01}p_{10}})$, Lipschitz in Hellinger distance. Since $e^{\E}\ge1$ for a normalized operator, the logarithm is also Lipschitz on the physical laws. Thus the same $h^{2/m}$ statement holds for every $m\ge2$.
+
+\section{Known binary readout channels}\label{sec:loss}
+
+Assume all channels invertible and relabeled as in Theorem~\ref{thm:rate}. We prove, for the two corrupted output laws $p,q$,
+\begin{equation}\label{eq:mod}
+ |\E(p)-\E(q)|\le C h(p,q)^{2/(m+R)} .
+\end{equation}
+Here $\E(p)$ denotes the source negativity determined by this law. Invertibility and Theorem~\ref{thm:exact} already guarantee well-definedness.
+
+For $0<t\le1$, a true occupation vector contributes the product $(-it)^{N_A}(it)^{m_B-N_B}$ to $H(t)$. Denote its site factors by $h_i(0),h_i(1)$. Invert the local binary expectation to form unbiased output factors:
+\[
+ g_i(0)=\frac{(1-\beta_i)h_i(0)-\alpha_i h_i(1)}{1-\alpha_i-\beta_i},
+ \qquad
+ g_i(1)=\frac{(1-\alpha_i)h_i(1)-\beta_i h_i(0)}{1-\alpha_i-\beta_i}.
+\]
+All are bounded uniformly on $0<t\le1$ for fixed channels. On an $A$ site with $\beta_i=0$, the occupied true bit gives output1 exactly and $g_i(1)=h_i(1)=-it$. On a $B$ site with $\alpha_i=0$, the empty bit gives output0 exactly and $g_i(0)=h_i(0)=it$. These sites retain the small $t$ factor in their conditional second moment. Let $L$ be the complement of the bad-site set counted by $r_A$. The product of $g_i$ is unbiased for $H(t)$, and its readout second moment is bounded by $C U_L(t)$, where
+\[
+ U_L(t)=\mathbb E[t^{2K_L}],\qquad K_L=N_{A\cap L}+|B\cap L|-N_{B\cap L}
+\]
+is the unsigned charge generating function on the reduced Gaussian covariance $C_L$. This uses only conditional independence of readout channels.
+
+\begin{lemma}[Complementary-minor bound]\label{lem:minor}
+For $0<t\le1$, any $L$ of size $m-r_A$, and the above reduced unsigned charge,
+\[
+ |H(t)|\ge c_m t^{r_A} U_L(t).
+\]
+\end{lemma}
+\begin{proof}
+Factor the square completion \eqref{eq:square}. With
+\[
+ Z=C-\frac{1-it}{1+t^2}P_A-\frac{t^2-it}{1+t^2}P_B,
+ \qquad s=\frac{t}{1+t^2},
+\]
+one has $|H(t)|=(1+t^2)^{m/2}|\det Z|$. Its imaginary Hermitian part is $sI$, whence $\|Z^{-1}\|\le1/s$. Jacobi's complementary principal-minor identity gives
+\[
+ |\det Z_L|=|\det Z|\,|\det(Z^{-1})_{L^c}|
+ \le |\det Z|s^{-r_A}.
+\]
+The same factorization for $C_L$ yields $|F_L(-it)|=(1+t^2)^{|L|/2}|\det Z_L|$, including an empty submatrix. Applying Lemma~\ref{lem:bounds} on $L$ gives $U_L(t)\le(1+t^2)^{|L|/2}|F_L(-it)|$. Combining these and $s\ge t/2$ proves the bound. No spectral rank or margin assumption is used.
+\end{proof}
+
+Cauchy--Schwarz for the two corrupted distributions and unbiased products now gives
+\[
+ |H_p-H_q|\le C h\sqrt{U_L^p+U_L^q}
+ \le C h t^{-r_A/2}\sqrt{|H_p|+|H_q|}.
+\]
+As in the ideal proof, using also $|H(t)|\ge c_m t^m$, we obtain
+\[
+ |\log|H_p| -\log|H_q||\le2\log(1+C h t^{-(m+r_A)/2}).
+\]
+Interchanging the cut for the tail replaces $r_A$ by $r_B$. Integrating and scaling $t=h^{2/(m+R)}u$ proves \eqref{eq:mod} when $m+R>2$; any exponent-one endpoint integral contributes only $O(h\log(e/h))$, which is absorbed by the weaker fractional exponent. If $m+R=2$, all channels are ideal after relabeling and the two-mode formula gives the result. This proves the uniform Hellinger modulus for arbitrary allowed error patterns.
+
+\subsection{Statistical estimator}
+
+The physical occupation-law image, with any fixed channels, is compact, because $0\le C\le I$ is compact and Wick probabilities continuous. For ideal data use the empirical $(K,S)$ law; for calibrated data retain the empirical full readout vector. Project the empirical law $\widehat p$ in Hellinger distance onto the physical law image (or use finite-net approximate fits). For a finite alphabet of size $d$,
+\[
+ \mathbb E h^2(\widehat p,p)\le d/N.
+\]
+Indeed for $p_i>0$, $(\sqrt{\widehat p_i}-\sqrt{p_i})^2\le(\widehat p_i-p_i)^2/p_i$, and a zero-probability cell remains zero. The nearest physical law has distance to the true law at most twice the empirical error. Applying \eqref{eq:mod} and Jensen gives the upper bound of Theorem~\ref{thm:rate}. Finite nets with approximation tolerance $N^{-1/2}$ give measurable estimators with the same rate. This fit establishes statistical existence, not computationally efficient optimization over the physical image.
+
+\section{Matching lower bounds}\label{sec:lower}
+
+We construct a pair of physical states near a pure occupation baseline with a linear negativity contrast but a high-order count contrast. Orient the cut so $r_A=R$. For $m\ge3$ choose a simple cycle through all modes. Let $K_+,K_-$ be real symmetric with identical distinct diagonal entries, negative on $A$ and positive on $B$, and equal sufficiently small edge magnitudes $b>0$ on the cycle; flip the sign of one edge. Choose the diagonal magnitudes and $b$ so that the closed Gershgorin discs lie strictly inside pairwise disjoint real intervals contained in the respective sign half-lines. Each enlarged interval contains exactly one eigenvalue and its endpoints are nonroots. In particular $(K_\pm)_{AA}$ are negative definite and $(K_\pm)_{BB}$ positive definite. Set
+\[
+ C_\pm(u)=P_A+uK_\pm,\qquad u>0 .
+\]
+For small $u$ these are physical with eigenvalues in $[c u,1-cu]$ for some $c>0$: apply block Schur complements to $C-cuI$ and $I-C-cuI$; one diagonal block stays near identity, the other is a positive multiple of $u$, and the cross correction is $O(u^2)$. Their Gaussian states are therefore well defined.
+
+A proper induced subgraph of the cycle is a forest, where a diagonal sign gauge realizes any edge sign change. Thus all proper principal minors of $C_\pm(u)$ agree. The full determinant differs by $\pm4 b^m u^m$, from the two oriented cycle permutations. Wick inclusion--exclusion for an exact occupied set $E$ gives
+\begin{equation}\label{eq:cell}
+ p_E=\sum_{T\supseteq E}(-1)^{|T|-|E|}\det C_T
+     =(-1)^{m-|E|}\det(C-P_{E^c}).
+\end{equation}
+Every complete occupation outcome consequently has contrast $O(u^m)$.
+
+From \eqref{eq:norm}, with $X=uK$ and $Y=J-uK$,
+\begin{equation}\label{eq:gap}
+ \E(C_\pm(u))=u(\|K_\pm\|_*-\tr JK_\pm)+O(u^2),
+\end{equation}
+where $\|\cdot\|_*$ is the matrix trace norm. The diagonal term is equal for both. Their trace norms differ strictly, for every nontrivial cut, as follows. The characteristic polynomials of $K_\pm$ differ only by a nonzero constant from the cycle permutations. Interpolating this constant, each intervening polynomial retains one simple real root in each disjoint Gershgorin interval: the two endpoint polynomials have identical signs at each enlarged interval endpoint, opposite at its two ends. Their constant interpolation therefore has a root strictly inside every interval; degree $m$ then forces exactly one simple real root in each. The derivative of the sum of negative roots is a nonzero constant times
+\[
+ \sum_{\lambda_i<0}\frac{1}{P'(\lambda_i)}.
+\]
+Writing $P=P_-P_+$ for factors over negative and positive roots respectively, this sum is the divided difference of $1/P_+(x)$ at the negative roots. Its derivative of order one less than the number of negative roots has strict fixed sign, since on that interval $1/P_+(x)$ is $(-1)^{m_B}$ times a product of positive reciprocal factors $(\lambda_j-x)^{-1}$. The divided-difference mean-value formula proves the sum nonzero with fixed sign. Hence the negative-root sum changes strictly, and since the trace agrees the trace norms differ. Equation~\eqref{eq:gap} therefore gives a negativity gap bounded below by $c'u$.
+
+For $m=2$ use instead two matrices $K$ with identical opposite-sign diagonals and differing small off-diagonal magnitudes. Then proper minors still agree, determinant contrast is a nonzero multiple of $u^2$, and the trace norm differs (one negative and one positive root, with a fixed trace). The same physical Schur argument and Eq.~\eqref{eq:gap} apply. This also provides the needed two-mode lower in every calibration, including the ideal root-$N$ case.
+
+\subsection{Cell floor after arbitrary known binary channels}
+
+At baseline $P_A$, the bad sites counted by $r_A$ can return either readout outcome with strictly positive probability; the other sites have deterministic baseline readout. For an output vector $y$, let $T$ be its defect sites among the good (deterministic-baseline) sites, $d=|T|\le m-R$. Choose the true occupation set $E$ by flipping the baseline exactly at $T$ and nowhere else. Its probability from \eqref{eq:cell} has order $u^d$:
+\[
+ p_E=u^d|\det K_T|+O(u^{d+1}).
+\]
+Indeed in $C-P_{E^c}$ the diagonal entries at nondefect sites have nonzero limits $\pm1$, and all defect rows and columns vanish at zero. The lowest-order determinant term is the principal $K_T$ minor times the nondefect diagonal signs; strict diagonal dominance ensures it is nonzero, and the probability sign makes the coefficient positive (a nonzero first Taylor coefficient of a probability on $u>0$ must be positive). The chosen true pattern produces $y$ with a fixed positive conditional probability: bad sites remain at baseline and admit either output, while a good defect site's matching defect output has positive probability. Thus every output cell is at least $c u^d\ge c u^{m-R}$, with finitely many cells and constants uniform over the pair.
+
+Readout linearity preserves the $O(u^m)$ cell contrasts. Therefore the squared Hellinger distance of the two output laws is at most $C u^{2m-(m-R)}=C u^{m+R}$. For $N$ independent observations choose $u=c_0 N^{-1/(m+R)}$ with sufficiently small fixed $c_0$; product Hellinger distance, hence total variation, stays bounded away from1. The two-point testing bound and the negativity gap $\Omega(u)$ prove the lower bound in Theorem~\ref{thm:rate}. It applies to the full occupation-record experiment, not merely the signed histogram.
+
+Finally if any channel is noninvertible, its output bit is independent of the input. Pair that erased site with any site on the opposite side of the cut, and compare the number-conserving pure Slater state $(|10\rangle+|01\rangle)/\sqrt2$ with independent maximally mixed occupations on these two sites; pad others with identical product states. The un-erased site's occupation marginal agrees and the erased output is independent, so all observed distributions agree but the source PTR negativities differ. This completes Theorem~\ref{thm:rate}.
+
+
+\begin{proposition}[Spectral interior]
+For every fixed $0<\delta<1/2$, the minimax rate restricted to
+$\delta I\le C\le(1-\delta)I$ is $N^{-1/2}$ in the ideal experiment or under any fixed invertible calibrated readout.
+\end{proposition}
+\begin{proof}
+The Hermitian parts of $JX$ and $JY$ are respectively
+$\diag(I_A-C_A,C_B)$ and $\diag(C_A,I_B-C_B)$, both at least $\delta I$. Their least singular values are therefore at least $\delta$, as are those of $X,Y$. Consequently \eqref{eq:pair} gives
+$|H(t)|\ge\delta^m(1+t^2)^{m/2}$. The unbiased calibrated product factors are bounded for $t\le1$, so Cauchy--Schwarz and this lower bound give a Hellinger-Lipschitz log integral, also after cut reversal. The same minimum-distance fit on the compact interior class gives the root-$N$ upper bound. For the lower choose two modes across the cut with covariance $\left(\begin{smallmatrix}1/2&s\\s&1/2\end{smallmatrix}\right)$ for $0<s<1/2-\delta$, padding others by $I/2$. The two-mode formula is $\E=\log(1+4s^2)$, whose derivative is nonzero at any fixed such $s$. Two parameters differing by $c_0N^{-1/2}$ have squared Hellinger distance $O(N^{-1})$ (all ideal cell probabilities have a positive floor and depend smoothly on $s$; calibrated channels contract Hellinger distance). The two-point bound gives the matching lower.
+\end{proof}
+The slower global minimax exponents are therefore a boundary phenomenon, not a generic interior estimation rate.
+
+\section{Explicit reconstruction from finite samples}\label{sec:explicit}
+
+The compact fit above is not necessary to attain the sharp rate. We give an estimator using two sample polynomials and a one-dimensional quadrature, with an explicit deterministic error bound.
+
+For each orientation of the cut $A|B$, form $\widehat H_A(t)=N^{-1}\sum_{n=1}^N\prod_i g_i(y_{ni};t)$ for $0<t\le1$, with the calibrated inverse factors of Section~\ref{sec:loss}. Use the same samples for the opposite cut $B|A$. The factors are complex affine functions of $t$, so both sample estimates are polynomials of degree at most $m$. Set
+\[
+ b(t)=t^m/(1+t^2)^{m/2},\qquad
+ f_A(t)=\log\max\{b(t),|\widehat H_A(t)|\},
+\]
+and analogously $f_B$. The exact signed polynomial reciprocity yields the statistic
+\begin{equation}\label{eq:estimator}
+ \widehat\E=\frac2\pi\int_0^1
+ \frac{f_A(t)+f_B(t)-m\log t}{1+t^2}\,dt.
+\end{equation}
+The floor is positive for $t>0$ and never exceeds the true determinant modulus. One may clip the statistic to $[0,(m/2)\log 2]$: the true norm is at least its preserved trace one and at most $2^{m/2}$ by preservation of Hilbert--Schmidt norm under PTR. No physical-law fitting or root extraction is needed.
+
+Put $d_i=1-\alpha_i-\beta_i>0$, $g_i=(1+|\alpha_i-\beta_i|)/d_i$, and $G=\prod_i g_i$. Each inverse row has absolute sum at most $g_i\le2/d_i$, with $g_i\ge1$, so the factors have modulus at most $g_i$. Ideal or relabeled deterministic-flip channels have $g_i=1$. Good sites retain the exact rare-bit factor $t$; the argument of Lemma~\ref{lem:minor} with $s=t/(1+t^2)$ gives more precisely
+\[
+ U_L(t)\le(1+t^2)^{m/2}t^{-r_A}|H_A(t)|.
+\]
+For $a=|H_A(t)|$, unbiased sample variance thus satisfies
+$\mathbb E|\widehat H_A-H_A|^2\le Va$, with
+$V=G^2 2^{m/2}N^{-1}t^{-r_A}$; it separately satisfies $\mathbb E|\widehat H_A-H_A|^2\le G^2/N$.
+
+For any complex estimate with $\mathbb E|\widehat H-H|^2\le Va$ and $a=|H|\ge b>0$, put $M=\max(b,|\widehat H|)$. Clipping is contractive against $a$, so $|\sqrt M-\sqrt a|\le|\widehat H-H|/\sqrt a$. Since both square roots are at least $\sqrt b$, Jensen's inequality gives
+\begin{equation}\label{eq:floorlog}
+ \mathbb E|\log M-\log a|
+ \le2\mathbb E\log(1+|\sqrt M-\sqrt a|/\sqrt b)
+ \le 2\log(1+\sqrt{V/b}).
+\end{equation}
+Let $p=(m+R)/2>1$ and $K_*=G2^{m/2}$. Integration of this bound over both orientations, taking the larger exponent $p$, gives
+\[
+ \mathbb E|\widehat\E-\E|\le
+ \frac8\pi\left(p+\log2+\frac1{p-1}\right)
+ K_*^{1/p}N^{-1/(2p)}.
+\]
+Indeed $\int_0^\infty\log(1+u^{-p})du\le p+\log2+1/(p-1)$. For the uniform-in-dimension bound, let $d=\min_i d_i$. Since $m/2\le p\le m$, $p\ge3/2$, and $d\le1$, we have $K_*^{1/p}\le8/d^2$ and $p+\log2+1/(p-1)\le m+3$. In particular the undiscretized statistic obeys
+\begin{equation}\label{eq:uniformmixed}
+ \mathbb E|\widehat\E-\E|\le\frac{64(m+3)}{\pi d^2}N^{-1/(m+R)}.
+\end{equation}
+For ideal channels and $m\ge3$, $G=1$, $K_*^{1/p}=2$, and the prefactor improves to $16(m/2+3)/\pi$. Thus this is a uniform mixed global risk bound, not a dimension-uniform claim for the spectral interior or calibration perturbations. No $2^m$-cell law estimation is needed. When $m+R=2$, use the two-mode formula in Section~3 with empirical cell probabilities and floor its trace-norm argument at one. Its first two probability terms together are $2\sqrt2$-Lipschitz in Hellinger, and the Euclidean norm term is $4$-Lipschitz (each coordinate $2\sqrt2$-Lipschitz). The floored logarithm is 1-Lipschitz, giving expected error at most $14/\sqrt N$ since $\mathbb E h^2\le4/N$.
+
+On the spectral interior $\delta I\le C\le(1-\delta)I$ the very same estimator attains root-$N$ risk, without knowing $\delta$. Indeed $a\ge\delta^m$ and the direct variance bound applies. On relative errors $|\widehat H-H|/a\le1/2$ the downward log error is at most twice this ratio, and upward errors always at most the ratio. The complement probability is $O(G^2/(N\delta^{2m}))$ by the second moment, and its downward loss is at most $\log(a/b(t))\le m(\log\sqrt2-\log t)$. Integration gives $O_{m,G,\delta}(N^{-1/2})$ as claimed.
+
+\subsection{Finite deterministic quadrature}
+
+Compute coefficients by successive multiplication of $m$ affine factors per shot, using $O(Nm^2)$ arithmetic operations and $O(m)$ coefficient storage; ideal signed-count coefficients require only $O(N+m)$. For $N\ge2$, truncate the integral on $(0,1/N)$: using $\log b(t)\le f_A,f_B\le\log G$, its absolute discarded contribution is at most $[2\log G+m\log2+6m]/\sqrt N$ uniformly for all observations, using $(1+\log N)/\sqrt N\le2$. On $[1/N,1]$ put $L=m(\log N+\tfrac12\log 2)+\log G$. The real polynomial $|\widehat H(t)|^2$ has degree at most $2m$, hence is monotone on at most $2m$ intervals (or constant throughout). Flooring by the increasing function $b(t)$ creates at most one extra monotonic subinterval in each such interval. The resulting log has range and absolute bound at most $L$ and variation at most $4mL$. The full integrand numerator has variation at most $(8m+1)L$ and absolute value at most $3L$; division by $1+t^2$ gives variation at most $(8m+4)L$. A left Riemann sum with $\lceil(8m+4)L\sqrt N\rceil$ equally spaced subintervals has error at most $N^{-1/2}$ by the mesh-times-variation bound. Thus the deterministic quadrature error is at most $[2\log G+m\log2+6m+1]/\sqrt N$, separately additive to \eqref{eq:uniformmixed}. Since $\log G\le m\log(2/d)$ it also scales at most linearly in $m$ times $d^{-2}$. Finite quadrature preserves the rates. For rational calibrated channels all polynomial evaluations and comparison to $b(t)^2$ at rational nodes can be exact; use an integer upper bound on $L$ obtained from base-two logarithm bounds, evaluate the remaining real logarithms with certified series after range reduction, to error $O(1/N)$ per term, and use a certified approximation of $2/\pi$. For instance $\log z=2\sum_{j\ge0}((z-1)/(z+1))^{2j+1}/(2j+1)$ for $1\le z<2$ has an elementary geometric tail. Horner evaluation costs $O(m)$ per node. This is an arithmetic count, not a claim of dimension-uniform floating-point conditioning.
+
+\subsection{Robustness to uncertain calibration}\label{sec:robust}
+
+Suppose the true channels have slopes of magnitude at least $d>0$, and supplied $(\widehat\alpha_i,\widehat\beta_i)$ are within $\varepsilon<d/4$ of the true parameters in each component. Relabel by supplied slope sign, which equals the true sign. The inverse estimated-channel factors then have true conditional mean
+\[
+ h_i(0)+(h_i(1)-h_i(0))(a_i+b_i n_i),\quad
+ a_i=(\alpha_i-\widehat\alpha_i)/\widehat d_i,
+ \qquad b_i=d_i/\widehat d_i>0.
+\]
+Here $a_i=O_d(\varepsilon)$, $b_i=1+O_d(\varepsilon)$. Independence and principal-minor expansion show that every multilinear factor expectation equals the formal occupation expectation with Hermitian matrix
+$C'=\diag(\sqrt{b_i})C\diag(\sqrt{b_i})+\diag(a_i)$:
+the minor on $S$ is the sum over $T\subseteq S$ of
+$\det C_T\prod_{i\in T}b_i\prod_{i\in S\setminus T}a_i$. The matrix is $O_{m,d}(\varepsilon)$ close to $C$, but need not be physical.
+
+We record why this causes no singularity in the target. For any bounded real antisymmetric Majorana matrix $\Gamma$, define the trace-one Hermitian (possibly nonpositive) Wick operator by its Majorana expansion, with coefficients Pfaffians of even principal submatrices up to fixed convention signs. The Pfaffian is a finite polynomial: for entries bounded by $D\ge1$, the difference between two Pfaffians of size $2k$ is at most $k(2k-1)!!D^{k-1}\|\Gamma-\Gamma'\|_{\max}$. Orthogonal Majorana monomials and their PTR unit-modulus multipliers give
+\[
+ |\log\|\rho(\Gamma)^{R_A}\|_1-\log\|\rho(\Gamma')^{R_A}\|_1|
+ \le C_{m,D}\|\Gamma-\Gamma'\|_{\max},
+\]
+using the Hilbert--Schmidt to trace-norm comparison and the preserved trace one. In particular the target is Lipschitz on physical covariances, and on bounded formal Hermitian $C$ by the affine covariance relation. Equations~\eqref{eq:norm} and \eqref{eq:pencil} extend to every Hermitian $C$ with $Y$ invertible: clear denominators in the exterior-power identity to extend from the open set of strictly physical Hermitian matrices, and use the Hermitian pencil $Y^{-1}-J$. For singular $Y$ use continuity, since the imaginary part of the shifted matrix $Z$ in Lemma~\ref{lem:minor} is $t/(1+t^2)I$ for all Hermitian $C$. Its determinant bound persists, so the same integral formula and real homogeneous factors extend. Hence $|\E(C')-\E(C)|=O_{m,d}(\varepsilon)$.
+
+For $m+R>2$, apply the estimated-channel statistic \eqref{eq:estimator} only for $t\ge t_0=\varepsilon$, extending each $f_A,f_B$ constantly on $0<t<t_0$ and retaining the explicit term $-m\log t$. If $\varepsilon=0$ no cutoff is needed. Consider small $0<\varepsilon<1/2$; larger errors may be absorbed using the bounded physical range. For $t\ge t_0$, the determinant moduli of $C,C'$ are comparable in both directions: the shifted matrices $Z,Z'$ have inverse norms at most $(1+t^2)/t$, so
+$|\det Z'/\det Z|\le(1+\|Z^{-1}\|\|C'-C\|)^m$, and conversely. For a true good site, an estimated inverse factor at its deterministic rare-bit readout has magnitude at most $t+O_d(\varepsilon)=O_d(t)$, so the same good-site variance estimate applies with $|F_{C'}(-it)|$ in place of $|H|$. The true good-site sets are needed only for the bound, not implementation. Formula~\eqref{eq:floorlog} therefore bounds integrated sampling error on $[t_0,1]$ by $O(N^{-1/(m+R)})$. Real homogeneous linear factors give $0\le\log|F_{C'}(-iu)|-\log|F_{C'}(-it)|\le m\log(u/t)$ for $0<t\le u\le1$. Thus constant extension costs $O(m t_0)$ in population integral and the endpoint sampling error is at most $O(t_0\log(1+C N^{-1/2}t_0^{-(m+R)/2}))=O(N^{-1/(m+R)})$. Adding covariance perturbation proves
+\[
+ \mathbb E|\widehat\E-\E(C)|=O_{m,d}(N^{-1/(m+R)}+\varepsilon).
+\]
+This is a robustness upper given an error envelope, not a minimax lower in calibration error. In the known ideal-after-relabeling two-mode subclass use the direct two-mode statistic. If that subclass itself is unknown, no adaptive root-$N$ claim with inaccurate calibration is made for this exceptional case.
+
+\section{Pure fixed-particle-number Slater states}\label{sec:pure}
+
+Suppose now the source is pure with known particle number $n\in\{0,\dots,m\}$. Its $C$ is an orthogonal projection of rank $n$. Write $l=\max(0,n-m_B)$ and $r=\min(m_A,m_B,n,m-n)$; if $r=0$ the negativity is identically zero. A singular binary channel is an erasure in the sense that its two input columns coincide, so its output is independent of that input bit; the common output can be deterministic or random. Declare an erased site bad for both occupied and empty baselines. At each remaining (invertible, relabeled) site, bad means $\beta_i>0$ on occupied baseline and $\alpha_i>0$ on empty baseline as before. For $r>0$ define
+\[
+\begin{split}
+ b_1&=\min(r,\#\{\text{bad occupied A sites}\},\#\{\text{bad empty B sites}\}),\\
+ b_0&=\min(r,\#\{\text{bad empty A sites}\},\#\{\text{bad occupied B sites}\}),
+ \qquad B_* =\max(b_1,b_0).
+\end{split}
+\]
+\begin{theorem}[Sharp pure-state rates and identification]\label{thm:pure}
+Under the pure fixed-$n$ promise with $r>0$, for any fixed known independent sitewise binary channels the source negativity is identifiable if and only if the erased sites all lie on one side of the cut (including no erasures). In the identifiable case, the minimax expected absolute error from the full output site records is
+\[
+ \asymp N^{-1/[2(r+B_*)]}.
+\]
+For ideal readout this is $N^{-1/(2r)}$, attained using the cut charge alone; with strict invertible two-sided readout errors at every site it is $N^{-1/(4r)}$. If erasures meet both sides, the minimax error is at least $(\log 2)/2$ for all $N$. If $n$ is unknown, ideal observations identify it from any single full occupation record, and the worst pure rate uses the maximum $r=\min(m_A,m_B)$.
+\end{theorem}
+
+If erasures meet both sides, compare a coordinate product one-particle Slater state and an equal cross-cut superposition on two erased sites, padding with $n-1$ identical occupied spectators. This is possible since $1\le n\le m-1$. Their output laws coincide, since the erased bits have input-independent responses and all other occupations agree, but their negativities are 0 and $\log2$. The identical-law testing bound gives the asserted constant lower. Conversely, if erasures are confined to one side, the opposite side's charge law can be exactly inverted and determines the pure negativity by the reduction below. We prove the sharp quantitative assertion in this identifiable case.
+
+\subsection{Poisson--binomial reduction and upper bound}
+
+Write $C=WW^*$ with $W$ an $m\times n$ isometry. The matrices $W_A^*W_A$ and $I-W_B^*W_B$ agree, so their spectrum has at least $l$ ones and $(n-m_A)_+$ zeros. Removing these forced values leaves $r$ eigenvalues $\lambda_j\in[0,1]$, with further endpoint values allowed. By \eqref{eq:fcs},
+\[
+ S=N_A-l,\quad G_p(z)=\mathbb E z^S=\prod_{j=1}^r(1-\lambda_j+\lambda_j z).
+\]
+Every such list is realized by $r$ disjoint cross-cut one-particle pairs with amplitudes $\sqrt{\lambda_j}$ and $\sqrt{1-\lambda_j}$, plus $l$ occupied A and $n-r-l$ occupied B spectators. Pure PTR negativity equals the R\'enyi entropy of order $1/2$ of the reduced state \cite{SR}, whose modes have these Bernoulli spectra. The Slater Schmidt pairs give the same formula directly:
+\begin{equation}\label{eq:pureint}
+ \E=2\sum_j\log(\sqrt{1-\lambda_j}+\sqrt\lambda_j)
+ =\frac2\pi\int_0^\infty\frac{\log G_p(t^2)}{1+t^2}\,dt .
+\end{equation}
+The scalar integral follows by factoring $1-\lambda+\lambda t^2$ and applying the logarithmic identity in Section~3, including endpoints by direct integration. For ideal charge laws $G_p(t^2)\ge t^{2r}$ on $0<t\le1$, and reverse norm triangle applied to $(\sqrt{p_j}t^j)_j$ gives $|\sqrt{G_p}-\sqrt{G_q}|\le h$. Hence the log bound is $2\log(1+h/t^r)$; coefficient reversal handles the other endpoint. Integrating gives $O(h^{1/r})$ for $r>1$. For $r=1$ the explicit $2\log(\sqrt{p_0}+\sqrt{p_1})$ is Hellinger-Lipschitz.
+
+For calibrated readout suppose without loss of generality the erased subset $E_0$ is contained in $A$ (possibly empty); put $A'=A\setminus E_0$, $e=|E_0|$, and discard the erased outputs. The pure count also equals $S=H_B-l'$, where $H_B=m_B-N_B$ counts holes and $l'=\max(0,m_B-n)$. Extend the desired test to all virtual input strings on the invertible sites by
+\[
+ f_t(z)=t^{2\max(0,H_B(z)-l',N_{A'}(z)-l)},\qquad 0<t\le1 .
+\]
+On the physical support $H_B-l'=S\ge0$ and $N_{A'}-l\le S$, so the test agrees with $t^{2S}$. Tensor-invert only the invertible channels on this entire function. The extension outside the physical count support prevents amplification by impossible counts and exploits information from both sides even when some sites are unobservable.
+
+Let $c_A=\#\{i\in A':\beta_i>0\}$ and $c_B=\#\{i\in B:\alpha_i>0\}$. A good true occupied $A'$ site gives output1 deterministically, and the inverse row for that output uses only virtual occupied input 1. Similarly a good true hole in B is preserved in hole variables. Other good true bits cannot decrease their respective particle or hole count. Thus each nonzero virtual-input term conditional on true $x$ and compatible $y$ has $H_B(z)\ge H_B(x)-c_B$ and $N_{A'}(z)\ge N_{A'}(x)-c_A$. The virtual maximum is therefore at least
+\[
+ \max(0,S-c_B,S-e-c_A)=\max(0,S-c),\quad c=\min(c_B,e+c_A).
+\]
+All inverse coefficients are bounded for fixed invertible channels. The unbiased inverse test $g_t$ consequently satisfies
+\[
+ |g_t(y)|\le C t^{2\max(0,S-c)},\qquad
+ \mathbb E g_t(Y)^2\le C' t^{-2c}G_p(t^2),
+\]
+using $4\max(0,S-c)\ge2S-2c$. Cauchy--Schwarz for two noisy output laws, followed by division by $\sqrt{G_p}+\sqrt{G_q}$, gives $|\sqrt{G_p}-\sqrt{G_q}|\le C h t^{-c}$. Also full B inversion alone bounds the difference of ideal charge expectations by $Ch$ in $\ell^1$, giving log bound $\log(1+Ch/t^{2r})$. Since $G_p\ge t^{2r}$, taking the better bound gives exponent $r+\min(r,c)=r+b_1$ in the log modulus. Reversal uses $r-S=N_B-\max(0,n-m_A)$ or A holes minus $\max(0,m_A-n)$, now using full B particles and observed $A'$ holes in the joint extension, giving exponent $r+b_0$. This also proves the corresponding full-invertible bounds with no erasures. Integration gives $O(h^{1/(r+B_*)})$ when $r+B_*>1$. If $r=1,B_*=0$, then the effective $c$ is zero for each endpoint. At $t=0$ the clipped test is an indicator of zero charge (interpret $0^0=1$); its inverse vanishes conditionally when that test is zero and is bounded otherwise. The same second moment gives $|\sqrt{p_j}-\sqrt{q_j}|\le Ch$ for $j=0,1$ using the corresponding orientations. The two-outcome negativity formula again gives $O(h)$ with no log loss. Compact Hellinger fitting on rank-$n$ noisy laws and finite-alphabet sampling prove the claimed upper. The next subsection replaces this existence fit by an explicit estimator.
+
+\subsection{Explicit pure estimator, including one-sided erasures}
+
+The pure likelihood fit can also be replaced by a direct polynomial statistic. Let $L_i(y,z)$ for $y,z\in\{0,1\}$ be the inverse response row coefficients of Section~\ref{sec:loss}, on invertible sites only. Their absolute row sums are bounded by $g_i$ as above. For any set $J$ of invertible sites and observation $y$, compute the real polynomial
+\[
+ C_{J,y}(w)=\prod_{i\in J}(L_i(y_i,0)+L_i(y_i,1)w)
+ =\sum_{k=0}^{|J|}c_{J,y,k}w^k .
+\]
+Its coefficient sums exactly the inverse weights of all virtual records of particle number $k$; reversing coefficients counts holes. Negative coefficients are permitted. Their absolute sum is at most $\prod_{i\in J}g_i$. With erasures confined to $A$, use the already proved joint test, capping its virtual exponent above by $r$ without changing any physical input. Its single-shot polynomial is
+\[
+ Z_y(v)=\sum_{k=0}^{|A'|}\sum_{j=0}^{m_B}
+ c_{A',y,k}c_{B,y,m_B-j}\,
+ v^{\min(r,\max(0,k-l,j-l'))}.
+\]
+The reversed polynomial uses B particles, $A'$ holes and the reversed offsets in Section~7.1. This formula works also without erasures, or one may use just the side with fewer bad sites in that orientation. The tensor inverse identity proves unbiasedness for $G_p(v)$ and its reversed polynomial respectively. Each array has degree at most $r$ and absolute coefficient sum at most $g=\prod_{i\text{ invertible}}g_i$. Successive multiplication and the double count loop take $O(m^2)$ arithmetic and $O(m)$ storage per shot, with no enumeration of virtual records. Average degree-$r$ arrays over the same $N$ observations, obtaining $\widehat G_S(v)$ and $\widehat G_{\rm rev}(v)$.
+
+Upper clipping of the virtual exponent preserves its conditional lower bound $\max(0,S-c)$ because $S\le r$. Therefore the same second-moment proof as in Section~7.1 gives $\mathbb E|Z_y(t^2)|^2\le g^2t^{-2c}G_p(t^2)$. The direct bound $|Z_y(t^2)|\le g$ together with $G_p(t^2)\ge t^{2r}$ caps this exponent at $c\wedge r=b_1$. The opposite orientation has $b_0$. Define
+\[
+ f_S(t)=\log\max\{t^{2r},|\widehat G_S(t^2)|\},\qquad
+ \widehat\E=\frac2\pi\int_0^1\frac{f_S(t)+f_{\rm rev}(t)-2r\log t}{1+t^2}\,dt.
+\]
+This uses the exact reversed integral of \eqref{eq:pureint}. For $p=r+B_*>1$, apply \eqref{eq:floorlog} with $a=G_p(t^2)$, $b=t^{2r}$ and $V=g^2 N^{-1}t^{-2b_1}$ or its reverse. Integration gives
+\[
+ \mathbb E|\widehat\E-\E|\le\frac8\pi\left(p+\log2+\frac1{p-1}\right)
+ g^{1/p}N^{-1/(2p)}.
+\]
+No pure dimension-uniform constant is claimed when $r$ is small relative to $m$. Clipping to $[0,r\log2]$ cannot increase loss. If $r=1,B_*=0$, evaluate each endpoint array at $v=0$ to estimate $p_0,p_1$ (interpret $0^0=1$). The conditional test is zero when the corresponding endpoint event fails and bounded by $g$ otherwise. Variance is at most $g^2 p_j/N$. Clip each empirical estimate to $[0,1]$; its square-root error in expectation is at most $g/\sqrt N$ by division by $\sqrt{p_j}$ when positive, and vanishes identically when $p_j=0$. Clip their square-root sum to $[1,\sqrt2]$ and apply twice the log, giving error at most $4g/\sqrt N$. This is an explicit estimator for arbitrary identifiable calibrated patterns, not just ideal records.
+
+For $N\ge2$, truncation of the integral below $1/N$ costs at most $(2\log g+12r)/\sqrt N$ uniformly, by $2r\log t\le f_S,f_{\rm rev}\le\log g$. On the remaining interval set $L_p=2r\log N+\log g$. The squared magnitudes of the empirical polynomials evaluated at $t^2$ have degree at most $4r$; the monotonicity argument of Section~6.1 gives variation at most $8rL_p$ per floored log. Thus the weighted combined integrand has variation at most $(16r+4)L_p$. A left quadrature with $M=\lceil(16r+4)L_p\sqrt N\rceil$ subintervals gives additional error $N^{-1/2}$. Horner evaluation costs $O(r)$ per node, so the complete algorithm uses $O(Nm^2+rM)$ arithmetic operations and $O(m)$ stored coefficients. For rational channel parameters, all inverse coefficients and squared floor comparisons at rational nodes are rational, and the certified logarithm procedure of Section~6.1 applies with an integer bound on $L_p$. Choosing termwise accuracy $1/N$ (and accuracy $1/(2rN)$ for $\log t$) gives additional $O(1/N)$ rounding error; the same certified approximation to $2/\pi$ applies. No state-dependent search or exponential histogram is needed.
+
+\subsection{Full-site matching lower bound}
+
+For $r\ge2$ choose real matrices $M_+=I+P$, $M_-=I+P'$ with $P$ the permutation of a single cycle on $r$ indices and $P'$ its one-entry sign flip. Their bipartite support graph is a single $2r$-cycle; every proper square submatrix is acyclic, and hence at most one nonzero matching occurs in its determinant. All proper square minor magnitudes agree, while the two full determinants are $1\pm(-1)^{r-1}$, one zero and the other magnitude two. Use graph Slater isometries
+\[
+ W_\pm(t)=\binom{I_r}{tM_\pm}(I_r+t^2 M_\pm^*M_\pm)^{-1/2},
+\]
+on $r$ active A/B pairs with A occupied at baseline, and matching fixed spectators. The probability of missing A indices $I$ and transferred B indices $J$, $|I|=|J|=k$, is
+$t^{2k}|\det M_{J,I}|^2/Z_M$ with $Z_M=\det(I+t^2M^*M)$ by the occupation amplitude minors of the isometry. All unnormalized pattern weights agree except the full transfer, whose difference is $4t^{2r}$; this is also the difference of normalizers by Cauchy--Binet. For $r=1$ use the two scalar matrices $M_+=[0]$ and $M_-=[1]$, with difference of full-transfer weights $t^2$. In the ideal case the squared Hellinger difference is $O(t^{2r})$: common cells differ by relative normalization only, contributing $O(t^{4r})$, and the full-transfer cell is $O(t^{2r})$.
+
+Writing $s_i(M)$ for singular values, the reduced eigenvalues are $1/(1+t^2s_i^2)$, so \eqref{eq:pureint} gives $\E_M=2t\|M\|_*+O(t^2)$. The two singular-value nuclear norms are strictly different. Indeed the determinants $\det(u^2I+M^*M)$ differ by a nonzero constant, as the lower coefficients are identical sums of squared minors. For $u>0$ they are positive and their log difference has fixed strict sign. The identity
+$\|M\|_*=(1/\pi)\int_0^\infty\log(\det(u^2I+M^*M)/u^{2r})du$
+follows from $\int_0^\infty\log(1+s^2/u^2)du=\pi s$, including $s=0$. Thus the negativity gap is $\Theta(t)$.
+
+To obtain the calibrated exponent orient the active modes to the endpoint attaining $B_*$; write the proof for $b_1=B_*$. Choose active sites to include as many bad baseline sites as possible on each side, and enumerate so that their complements (the good sets) are initial segments in the common $r$ indices, hence nested. Their union size is $r-b_1$. The fixed spectators still realize total $n$. Let $F_y$ be the known channel output law conditional on full transfer, $C_y(t)$ the sum of common unnormalized weights times the corresponding output probabilities, and $d_*=4$ ($1$ for $r=1$). Label the models so
+\[
+ p_y=C_y/Z_p,\qquad q_y=(C_y+d_*t^{2r}F_y)/Z_q,\qquad Z_q-Z_p=d_*t^{2r}.
+\]
+For $F_y=0$ common normalization alone gives a summed squared Hellinger contribution $O(t^{4r})$, including zero cells. For $F_y>0$, take the union $J$ of good A and B indices where the required output differs from the deterministic baseline. Its size $k\le r-b_1$. Transfer exactly the diagonal index pairs in $J$. Every flipped site's output is possible by $F_y>0$; unflipped good sites match baseline, while unflipped bad invertible sites admit either output and erased sites have the same baseline and flipped output support. Spectators are unchanged. If $k<r$, the proper principal minor is 1 (diagonal matching is unique), giving $C_y\ge c_y t^{2k}\ge c_y t^{2(r-b_1)}$. If $k=r$, necessarily $b_1=0$, and the nonzero full-transfer term provides a bound on $p_y+q_y$ of the same order. Thus on the support of $F_y$, $p_y+q_y\ge c t^{2(r-b_1)}$, while $|p_y-q_y|\le C t^{2r}$. The square-root denominator inequality yields a total squared Hellinger distance $O(t^{2r+2b_1})$. The opposite orientation similarly yields $b_0$. Take $t=cN^{-1/[2(r+B_*)]}$, with fixed small $c$; iid testing and the strict negativity gap prove Theorem~\ref{thm:pure}. This lower controls the full output law, not just a noisy charge histogram. Together with the identical-law argument above, this gives the classification for all fixed known binary responses under the pure fixed-$n$ promise.
+
+\subsection{Local ideal charge strata}
+
+For a fixed unordered active spectrum $\lambda^0$, put $k=\max(\#\{\lambda_i^0=0\},\#\{\lambda_i^0=1\})$. In sufficiently small closed positive-radius spectral neighborhoods the ideal charge-only minimax rate is $N^{-1/(2\max(1,k))}$. For $k\ge2$, factors with center not at 1 are bounded below on $0<t\le1$, leaving only the $k_1$ endpoint factors each at least $t^2$, so the proof with $r$ replaced by $k_1$ and $k_0$ after reversal gives this upper. For $k\le1$, isolate the distinct center eigenvalues in disjoint neighborhoods and consider the monic polynomial $z^rG_p(1-1/z)=\prod(z-\lambda_i)$. The map from monic cluster factors to the product has invertible differential by coprimeness (reduce the differential modulo each factor); hence cluster coefficients depend locally smoothly on charge coefficients. A single near-zero root has square root $\sqrt{p_r}/\sqrt{\prod_{\text{others}}\lambda_i}$, with denominator bounded away from zero and Lipschitz in coefficients; similarly a single near-one root uses $p_0$. Thus their square roots of endpoint distances are Hellinger-Lipschitz. The sum of analytic interior negativity summands in each interior cluster is Lipschitz in polynomial coefficients by the contour integral of the analytic summand times $P'/P$, the contour bounded away from roots. This gives root-$N$ without endpoint logarithmic loss.
+
+For charge-only lower at a size-$k\ge2$ endpoint cluster, perturb $k$ distinct positive numbers by a sufficiently small nonzero shift of their monic polynomial's constant, retaining positive simple roots. The two root lists have identical lower elementary symmetric functions but different sums of square roots by the same strictly signed log integral used above. Replace the zero endpoint cluster by $t^2$ times either list (or reverse a one endpoint). Negativity gap is $\Theta(t)$; the cluster's Bernoulli polynomial contrasts arise only in its term of order $t^{2k}$, and each charge-$j$ cell is at least $c t^{2j}$, so squared Hellinger distance is $O(t^{2k})$. Convolution with the fixed remaining law contracts Hellinger distance. For $k=1$ compare endpoint 0 to $t^2$; for $k=0$ choose an interior parameter in the positive-radius neighborhood with nonzero negativity derivative and perturb by $t$; both give root-$N$. The upper also holds in small covariance neighborhoods under full ideal occupancy by eigenvalue continuity. At centers aligned with the measured sites as disjoint cross-cut Bernoulli pairs and coordinate spectators, the full-record lower follows by replacing the endpoint product pairs with the aligned graph construction, or varying a single pair for $k\le1$. Arbitrarily rotated centers may yield different full-record information from coherent interference; no all-center full-record local lower or calibrated local classification is asserted.
+
+
+\section{Paired Gaussian states: obstruction and probe scope}
+
+The number-conserving assumption is indispensable for the count-only result. Let $c_1,c_2$ and $c_3,c_4$ be the Majoranas of two modes. For $|t|<1$ the density
+\[
+ \rho_t=\tfrac14(I+t i c_1c_3)
+\]
+is Gaussian (normalize the exponential with coefficient $\operatorname{atanh}t$ of the quadratic $i c_1c_3$). Every occupation outcome has probability $1/4$: site parity products involve complete Majorana pairs and are trace-orthogonal to this sole cross Majorana monomial. PTR on the first mode yields $(I-t c_1c_3)/4$, all four singular values equal to $\sqrt{1+t^2}/4$, and hence $\E=\frac12\log(1+t^2)$. At $t=0$ the negativity vanishes with the same occupation probabilities. Single-mode parity-preserving Gaussian rotations preserve occupation parity and cannot distinguish these states via local occupation readout.
+
+For a restricted class of additional probes, signed Majorana permutations pair the $2m$ Majoranas into a new perfect matching of output modes, whose occupations are then measured. If a given cross-party Majorana pair never appears as an output-mode pair, the corresponding degree-two-only example (tensored with maximally mixed rest) remains invisible to every setting: higher parity product monomials do not contain just that pair. Thus a fixed cut requires at least $2\max(m_A,m_B)$ matching settings for universal identification, by crossing pair count; simultaneous all-cut recovery requires covering all intermode pairs, at least $2m-2$ matchings. These are necessary bounds for this restricted probe model only. A one-factorization of the complete graph on $2m$ vertices gives $2m-1$ matchings for full covariance estimation, since each measured parity is one covariance entry. Including the original mode matching permits the remaining $2m-2$ to cover all intermode entries. Minimal settings for negativity rather than covariance, and arbitrary Gaussian mixing, remain open. No lower bound here for unrestricted Gaussian rotations or quantum measurements.
+
+\subsection{Root-$N$ comparison with global mixing}
+
+Under a different experiment permitting known Gaussian mixing of modes across the cut, the global covariance Lipschitz bound in Section~\ref{sec:robust} yields a root-$N$ target rate from direct covariance estimation. For number-conserving states, read the original occupations for the diagonal of $C$. Decompose the edges of the complete graph on $m$ modes into at most $m$ matchings (add a dummy vertex if needed). In each matching, two balanced beam-splitter bases of relative phases 0 and $\pi/2$ give differences of measured occupation expectations equal, up to known signs, to $2\Re C_{ij}$ and $2\Im C_{ij}$. At most $2m+1$ global Gaussian occupation bases therefore suffice. Allocate independent copies among the bases, use bounded-observable sample means, and optionally project the Hermitian covariance estimate onto $[0,I]$ in Hilbert--Schmidt norm. The projection cannot increase error; Lipschitz continuity then gives $O_m(N^{-1/2})$ expected negativity error. For fixed invertible calibrated readout, invert single-bit means first; constants depend on the calibration.
+
+For centered even paired Gaussian states the $2m-1$ Majorana matching bases described above similarly supply all real covariance entries. Choose signed permutations of determinant $+1$, implementable by Gaussian unitaries since plane rotations generate $SO(2m)$. The bounded observations and the Wick Lipschitz estimate give the same root-$N$ upper, with projection to the physical real antisymmetric covariance ball if desired. Among coordinate matching bases, $2m-1$ are necessary for covariance recovery by the omitted-pair example. For arbitrary rotated bases the differential at the maximally mixed state of each complete occupation law involves only its $m$ pair means: higher Wick terms have degree at least two in the covariance. Hence a locally Lipschitz inverse for full covariance there requires at least $2m-1$ bases by the dimension of the derivative. This is neither an exact-identification lower for all rotated bases nor a lower for a single entanglement scalar. These mixing experiments are explicitly outside the single fixed-basis minimax theorems.
+
+\section*{Proof verification and scope}
+The main analytical proof is written, including the Gaussian-operator bridge, statistical minimax and primary-literature connections. An accompanying Lean~4.34.1 module \texttt{FermionicPencil.lean} verifies nine finite algebraic declarations: square completion, unsigned square difference, involutive root-pencil identity, cut involution, signed and unsigned row-scaled matrix pencils, determinant identity and the two inverse binary response equations. It was compiled with warnings as errors and replayed by the native kernel checker. The axiom audit reports the ordinary axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}, without \texttt{sorryAx}. This is not end-to-end machine verification of fermionic Fock semantics, the determinant-minor comparison, integrals, concentration, explicit estimator accuracy, calibration-robustness bounds, pure-state rank promise or two-point minimax arguments; those use the written proofs and standard cited results. The sharp minimax exponents are for fixed dimension and calibration. Equation~\eqref{eq:uniformmixed} provides an explicit dimension-uniform mixed global upper constant, not a dimension-uniform interior, pure-state or calibration-uncertainty assertion. Algorithmic bounds are arithmetic operation counts and certified rational evaluation, not roundoff guarantees for arbitrary floating-point inputs.
+
+\section*{Author contribution and assistance}
+The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies, emphasizing the role of symmetry. OpenAI ChatGPT assisted with mathematical development, formalization, computation and drafting; Google Gemini assisted with mathematical critique and refinement. This is a research preprint; it has not undergone journal peer review.
+
+\begin{thebibliography}{10}
+\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+\bibitem{SR} H. Shapourian and S. Ryu, Entanglement negativity of fermions: monotonicity, separability criterion, and classification of few-mode states, \emph{Phys. Rev. A} \textbf{99}, 022310 (2019), arXiv:1804.08637.
+\bibitem{SSR} H. Shapourian, K. Shiozaki and S. Ryu, Partial time-reversal transformation and entanglement negativity in fermionic systems, \emph{Phys. Rev. B} \textbf{95}, 165101 (2017), arXiv:1611.07536.
+\bibitem{MG} R. Matsuda and Z. Gong, Entanglement negativity in free fermions: twisted characteristic polynomial, universal bounds, and area laws, arXiv:2507.20947v2 (2026).
+\bibitem{Tang} Y.-Y. Tang, Charge correlator expansion for free fermion negativity, arXiv:2402.03725 (2024).
+\bibitem{Klich} I. Klich, Full counting statistics: an elementary derivation of Levitov's formula, in \emph{Quantum Noise in Mesoscopic Systems}, ed. Y. V. Nazarov (Kluwer, 2003), arXiv:cond-mat/0209642.
+\bibitem{IS} L. Inhester and K. Sch\"onhammer, Full counting statistics for noninteracting fermions: joint probability distributions, \emph{J. Phys.: Condens. Matter} \textbf{21}, 474209 (2009), arXiv:0904.1491.
+\bibitem{CGGR} A. Chatterjee, S. Ghosh, R. Gurjar and R. Raj, Characterizing and testing principal minor equivalence of matrices, arXiv:2410.01961 (2024).
+\bibitem{Rubin1} R. Rubin, Entangled measurements are necessary for optimal tomography of mixed fermionic Gaussian states and of bosonic Gaussian states near the vacuum, arXiv:2609.23189 (2026).
+\bibitem{Rubin2} R. Rubin, Sample complexity of learning fermionic and bosonic Gaussian states with single-copy and entangled measurements, arXiv:2611.13428 (2026).
+\end{thebibliography}
+\end{document}
