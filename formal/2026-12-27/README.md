@@ -24,23 +24,32 @@ The determinant expansion gives the proper-minor conclusion directly. The signed
 
 Each exterior-lift density from M is positive semidefinite with trace one. Its occupation probabilities follow from the diagonal formula. Their difference between the two densities is 4(bu)ⁿ(−1)^(n−|S|) for every S, without a Wick assumption on these diagonals.
 
+## Sign gauges and the bipartite cycle
+
+For a finite simple graph, every assignment of real signs to edges can be written as the products of endpoint signs exactly when the graph is a forest. `ForestGauge` proves this equivalence by separating the two components created when a bridge is removed. `ForestMatrices` shows that two real symmetric matrices supported off the diagonal on a common forest, with the same diagonal and equal absolute entries, are conjugate by a diagonal sign matrix. Their determinants agree.
+
+`CycleForests` and `CycleMinors` cut a cyclic ordering at an omitted label. For the symmetric cycle, `proper_cycle_gauge` gives a sign conjugation on each proper principal submatrix, allowing arbitrary edge sign changes. The earlier determinant expansion in `CycleCells` treats the single-edge contrast directly.
+
+For the bipartite construction, take the cyclic shift P sending column j to row j + 1 modulo n and P′ obtained by reversing the sign of one shift entry. For n ≥ 2, every proper square submatrix of I + P or I + P′ has at most one nonzero determinant term. The corresponding absolute minors agree, including for different row and column sets. `ShiftedFull` proves that the full determinants are 1 + (−1)^(n−1) and 1 − (−1)^(n−1), respectively. One vanishes and the other equals two. These finite matrix results address the signed-cycle arguments adapted from Urschel, Brunel, Moitra and Rigollet, Lemma 2. The Slater-state normalization, singular-value and negativity gaps, and statistical lower bounds require further arguments.
+
 ## Scope
 
 When I − C is singular the continuity proof concerns the determinant probabilities only. Identifying the full covariance of the exterior lift, the off-diagonal Wick identities, the partial-time-reversal spectrum, the two-mode construction, noisy calibration and risk remain separate.
 
 ## Reproduction
 
-Use Lean 4.34.1 with Mathlib at `d13f23b723b8a846827a245b89c10fc7d3f11612`. Run the following commands from this directory with the pinned Mathlib build including `Mathlib.Analysis.Matrix.Order`, `Mathlib.GroupTheory.Perm.Fin` and `Mathlib.Tactic.Push` and its dependencies on `LEAN_PATH`. Each command must succeed. The added modules contain 75 axiom queries. The permitted dependencies are `propext`, `Classical.choice` and `Quot.sound`.
+Use Lean 4.34.1 with Mathlib at `d13f23b723b8a846827a245b89c10fc7d3f11612`. Run the following commands from this directory with the pinned Mathlib build including `Mathlib.Analysis.Matrix.Order`, `Mathlib.GroupTheory.Perm.Fin`, `Mathlib.Combinatorics.SimpleGraph.Acyclic` and `Mathlib.Tactic.Push` and its dependencies on `LEAN_PATH`. Each command must succeed. The added modules contain 101 axiom queries. The permitted dependencies are `propext`, `Classical.choice` and `Quot.sound`.
 
 ```sh
 set -eu
 export LEAN_PATH=".:$LEAN_PATH"
-for m in FermionicFock GaussianPositive CycleImports CycleContrast CycleCells CyclePhysical
+for m in FermionicFock GaussianPositive CycleImports CycleContrast CycleCells CyclePhysical ForestGauge ForestMatrices CycleForests CycleMinors ShiftedFull
 do
   lean -j1 -DautoImplicit=false -DwarningAsError=true -o "$m.olean" "$m.lean"
   leanchecker -v "$m"
 done
 leanchecker --fresh -v CyclePhysical
+leanchecker --fresh -v ShiftedFull
 ```
 
 The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies.
