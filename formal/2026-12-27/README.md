@@ -12,23 +12,30 @@ For a positive semidefinite density matrix satisfying the balanced number-conser
 
 For 0 ≤ C ≤ I with I − C invertible, `gaussian_positive` applies this result to L = C(I − C)⁻¹. Together with `gaussian_normalized` this gives a positive semidefinite trace-one matrix in the manuscript’s exterior formula.
 
+## Signed-cycle contrasts
+
+For n ≥ 3, take an arbitrary real diagonal and an n-cycle with constant edge weight −t. Flip one undirected edge. Every proper principal minor remains unchanged. For each exact occupied set S the changed determinant cell minus the original one is 4 tⁿ (−1)^(n−|S|). This covers both parities of n. Setting t = bu selects the initially negative edge convention. The Born-probability version assumes positive semidefinite states satisfying the balanced Wick rule with the indicated covariances.
+
+The determinant expansion gives the proper-minor conclusion directly. The signed-cycle construction is due to [Urschel, Brunel, Moitra and Rigollet, Lemma 2](https://arxiv.org/pdf/1703.00539#page=8). Equation (3) there displays magnitude 2αⁿ. In the difference here each of the two oriented cycles contributes 2tⁿ before the row signs are applied, giving magnitude 4|t|ⁿ. `CycleImports` adapts the permutation, determinant and rotation lemmas in the author’s [pure Gaussian verification files](https://github.com/alirezmota-zo/pure-gaussian-marginal-reconstruction/tree/820ffe39a8341836e48fc80e1fc5cd0900bdf363/formal/2026-12-27). `CycleContrast` allows row weights and diagonal shifts. `CycleCells` treats principal minors and complete occupation events.
+
 ## Scope
 
-When I − C is singular the continuity proof concerns the determinant probabilities only. The off-diagonal Wick identities, the partial-time-reversal spectrum, the forest argument, noisy calibration and risk remain separate.
+When I − C is singular the continuity proof concerns the determinant probabilities only. The off-diagonal Wick identities, the partial-time-reversal spectrum, physical realization of the cycle pair, noisy calibration and risk remain separate.
 
 ## Reproduction
 
-Use Lean 4.34.1 with Mathlib at `d13f23b723b8a846827a245b89c10fc7d3f11612`. Run the following commands from this directory with the pinned Mathlib build including `Mathlib.Analysis.Matrix.Order` and its dependencies on `LEAN_PATH`. Each command must succeed. The added modules contain 46 axiom queries. The permitted dependencies are `propext`, `Classical.choice` and `Quot.sound`.
+Use Lean 4.34.1 with Mathlib at `d13f23b723b8a846827a245b89c10fc7d3f11612`. Run the following commands from this directory with the pinned Mathlib build including `Mathlib.Analysis.Matrix.Order`, `Mathlib.GroupTheory.Perm.Fin` and `Mathlib.Tactic.Push` and its dependencies on `LEAN_PATH`. Each command must succeed. The added modules contain 64 axiom queries. The permitted dependencies are `propext`, `Classical.choice` and `Quot.sound`.
 
 ```sh
 set -eu
 export LEAN_PATH=".:$LEAN_PATH"
-for m in FermionicFock GaussianPositive
+for m in FermionicFock GaussianPositive CycleImports CycleContrast CycleCells
 do
   lean -j1 -DautoImplicit=false -DwarningAsError=true -o "$m.olean" "$m.lean"
   leanchecker -v "$m"
 done
 leanchecker --fresh -v GaussianPositive
+leanchecker --fresh -v CycleCells
 ```
 
 The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies.
