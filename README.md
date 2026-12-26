@@ -1,5 +1,7 @@
 # Fermionic Gaussian entanglement from a single occupation basis: signed-count reconstruction and sharp statistical limits
 
+**Lean supplement of 27 December 2026.** [Occupation probabilities and the determinant law](formal/2026-12-27/README.md) gives the exact assumptions, conclusions and replay instructions. The manuscript and its archived proof files are unchanged.
+
 **Ali Reza Motavalli** · Independent researcher · [ORCID](https://orcid.org/0009-0002-7640-125X)
 
 [Read the preprint](FermionicOccupation.pdf) · [LaTeX source](FermionicOccupation.tex) · [Reproducibility archive](FermionicOccupation-reproducibility.zip) · [Verification scope](VERIFICATION.md)
