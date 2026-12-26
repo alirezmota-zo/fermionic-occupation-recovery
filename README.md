@@ -33,3 +33,7 @@ Citation information is provided in [CITATION.cff](CITATION.cff). Original manus
 The mixed and pure lower bounds use the signed-cycle mechanism of [Urschel et al., Lemma 2](https://proceedings.mlr.press/v70/urschel17a/urschel17a.pdf#page=5). Here the occupation diagonal approaches the cut projection, and the readout channels control the rare-cell probabilities. The pure-state reduction uses the charge-spectrum relation of [Song et al., supplementary equations (2.4)–(2.8)](https://arxiv.org/pdf/1109.1001#page=36).
 
 The theorem statements and Lean sources are unchanged. The accompanying receipts document the original checks. The editorial revision was prepared with OpenAI Codex.
+
+---
+
+[Voluntary gifts](https://alirezmota-zo.github.io/donate)
