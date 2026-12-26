@@ -22,12 +22,12 @@
 \raggedbottom
 \title{Fermionic Gaussian entanglement from a single occupation basis:\\
 signed-count reconstruction and sharp statistical limits}
-\author{Ali Reza Motavalli\thanks{Independent researcher.}}
-\date{25 December 2026}
+\author{Ali Reza Motavalli\\[2pt]\small Independent researcher\\[6pt]\small\itshape For Zohre}
+\date{Revised 26 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-For a number-conserving fermionic Gaussian state, we show that the partial-time-reversal logarithmic negativity of any bipartition is determined by a signed charge histogram obtained from ordinary occupation measurements in a single fixed basis. The reconstruction is a real-rooted polynomial formula, requiring at most $m+1$ signed coefficient expectations for $m$ modes; it needs neither covariance tomography nor interferometric probes. We relate this formula explicitly to the prior twisted characteristic polynomial of Matsuda and Gong. Our principal statistical result is the sharp fixed-mode minimax rate: with $N$ independent copies and ideal occupation readout, expected absolute error is of order $N^{-1/m}$ for every nontrivial cut. More generally, under known independent invertible binary readout channels, the rate is $N^{-1/(m+R)}$, where $R$ is the larger of two cut-dependent counts of sites whose readout randomizes the corresponding pure occupation baseline. This includes $N^{-1/(m+\max(m_A,m_B))}$ under strict one-sided loss and $N^{-1/(2m)}$ when both errors occur at every site. The upper bounds use a count-law Hellinger modulus and a complementary-minor inequality; matching lower bounds use signed cycles invisible to all proper occupation marginals. Direct floored polynomial integral estimators attain the mixed and pure rates without covariance fitting and admit deterministic quadrature. The mixed estimator has an explicit dimension-uniform prefactor and is robust to small supplied calibration errors. Under a fixed-particle-number pure Slater promise we give the sharp rate $N^{-1/[2(r+B_*)]}$ with $r$ the active cut particle rank and $B_*$ a two-sided bottleneck count of noisy sites, including $N^{-1/(2r)}$ for ideal readout. For nontrivial particle number, pure-state identification survives erasures exactly when they are all on one side of the cut. In contrast, paired Gaussian states can have identical occupation distributions and different negativities even for two modes.
+For a number-conserving fermionic Gaussian state, we show that the partial-time-reversal logarithmic negativity of any bipartition is determined by a signed charge histogram obtained from ordinary occupation measurements in a single fixed basis. The reconstruction is a real-rooted polynomial formula, requiring at most $m+1$ signed coefficient expectations for $m$ modes; it needs neither covariance tomography nor interferometric probes. We relate this formula explicitly to the twisted characteristic polynomial of Matsuda and Gong. Our principal statistical result is the sharp fixed-mode minimax rate: with $N$ independent copies and ideal occupation readout, expected absolute error is of order $N^{-1/m}$ for every nontrivial cut. More generally, under known independent invertible binary readout channels, the rate is $N^{-1/(m+R)}$, where $R$ is the larger of two cut-dependent counts of sites whose readout randomizes the corresponding pure occupation baseline. This includes $N^{-1/(m+\max(m_A,m_B))}$ under strict one-sided loss and $N^{-1/(2m)}$ when both errors occur at every site. The upper bounds use a count-law Hellinger modulus and a complementary-minor inequality; matching lower bounds use signed cycles invisible to all proper occupation marginals. Direct floored polynomial integral estimators attain the mixed and pure rates without covariance fitting and admit deterministic quadrature. The mixed estimator has an explicit dimension-uniform prefactor and is robust to small supplied calibration errors. Under a fixed-particle-number pure Slater promise we give the sharp rate $N^{-1/[2(r+B_*)]}$ with $r$ the active cut particle rank and $B_*$ a two-sided bottleneck count of noisy sites, including $N^{-1/(2r)}$ for ideal readout. For nontrivial particle number, pure-state identification survives erasures exactly when they are all on one side of the cut. In contrast, paired Gaussian states can have identical occupation distributions and different negativities even for two modes.
 \end{abstract}
 
 \section{Measurement model and principal results}
@@ -60,7 +60,7 @@ At the boundary the same statement holds using homogeneous linear factors, inclu
 \end{equation}
 \end{theorem}
 
-In particular, covariance matrices with the same occupation law necessarily have the same PTR negativity across every cut. No classification of their principal-minor equivalence classes is required. Theorem~\ref{thm:exact} is an operational polynomial reformulation of the prior twisted spectral polynomial \cite{MG}, not a claim of discovery of that spectral determinant.
+In particular, covariance matrices with the same occupation law necessarily have the same PTR negativity across every cut. No classification of their principal-minor equivalence classes is required. Theorem~\ref{thm:exact} expresses the twisted spectral polynomial of Matsuda and Gong \cite{MG} in terms of occupation data.
 
 For calibrated readout, let $\alpha_i=\Pr(y_i=1\mid n_i=0)$ be the false-positive probability and $\beta_i=\Pr(y_i=0\mid n_i=1)$ the false-negative probability. If $\alpha_i+\beta_i>1$, interchange the two output labels at site $i$; after this known relabeling every invertible channel satisfies $\alpha_i+\beta_i<1$. Define
 \begin{align*}
@@ -79,10 +79,10 @@ For fixed $m$ and nontrivial cut, if all the calibrated channels are invertible 
 The comparison constants may depend on $m$, the cut and the fixed channels. In the ideal case the upper bound uses only the histogram \eqref{eq:signed}; the lower bound holds even when all individual occupations are retained. If any channel is noninvertible, universal identification fails.
 \end{theorem}
 
-The ideal rate is $N^{-1/m}$, not a root-$N$ rate in general. Strict one-sided loss at every site gives $R=\max(m_A,m_B)$, whereas strict invertible two-sided errors at every site give $R=m$. Theorem~\ref{thm:pure} below gives the sharper pure-state rates, and Section~\ref{sec:explicit} provides an explicit finite-arithmetic estimator for the mixed class. The theorem concerns a specified classical observation model, not a lower bound for arbitrary quantum measurement or collective tomography. Existing tomography results \cite{Rubin1,Rubin2} estimate the entire Gaussian state under different measurement restrictions. We instead estimate a single nonlinear entanglement functional from occupation data alone.
+The ideal rate is $N^{-1/m}$, not a root-$N$ rate in general. Strict one-sided loss at every site gives $R=\max(m_A,m_B)$, whereas strict invertible two-sided errors at every site give $R=m$. Theorem~\ref{thm:pure} below gives the sharper pure-state rates, and Section~\ref{sec:explicit} provides an explicit finite-arithmetic estimator for the mixed class. The theorem concerns a specified classical observation model, not a lower bound for arbitrary quantum measurement or collective tomography. Tomography results \cite{Rubin1,Rubin2} estimate the entire Gaussian state under different measurement restrictions. We instead estimate a single nonlinear entanglement functional from occupation data alone.
 
-\subsection{Relation to earlier spectral and counting results}
-The prior twisted characteristic polynomial of Matsuda and Gong \cite{MG}, Eqs.~(4)--(5), determines the PTR trace norm for general fermionic Gaussian states from a transformed covariance determinant. In the number-conserving sector the Majorana covariance splits into the sectors $H=2C-I$ and $-H^T$ after a sitewise complex basis change. Define its one-sector determinant
+\subsection{Spectral polynomials and counting statistics}
+The twisted characteristic polynomial of Matsuda and Gong \cite{MG}, Eqs.~(4)--(5), determines the PTR trace norm for general fermionic Gaussian states from a transformed covariance determinant. In the number-conserving sector the Majorana covariance splits into the sectors $H=2C-I$ and $-H^T$ after a sitewise complex basis change. Define its one-sector determinant
 \[
  T(\lambda)=\lambda^{m_A}\det(H+\lambda^{-1}P_A-\lambda P_B).
 \]
@@ -90,7 +90,7 @@ For $\lambda=(z-1)/(z+1)$, direct row factorization of \eqref{eq:pencil} yields
 \begin{equation}\label{eq:mobius}
  T(\lambda)=\frac{2^m}{(z+1)^m}F(z).
 \end{equation}
-Thus the spectral basis for Theorem~\ref{thm:exact} is established prior work; the signed histogram is its classical count representation via full counting statistics \cite{Klich,IS}. Tang \cite{Tang} obtained charge-correlator expansions for R\'{e}nyi PTR negativity in charge-conserving free fermions, and reported a restriction of the replica-limit method for logarithmic negativity to translationally invariant systems. Our finite formula does not require a replica continuation or translational invariance. The main additional results are the cut-specific compression and the statistical inverse and matching minimax bounds of Theorem~\ref{thm:rate}, including arbitrary fixed calibrated site errors. Principal-minor equivalence itself has been characterized in general matrix settings \cite{CGGR}; our result bypasses that reconstruction problem.
+Thus Theorem~\ref{thm:exact} uses the Matsuda--Gong spectral formula. The signed histogram represents this formula via full counting statistics \cite{Klich,IS}. Tang \cite{Tang} obtained charge-correlator expansions for R\'{e}nyi PTR negativity in charge-conserving free fermions, and reported a restriction of the replica-limit method for logarithmic negativity to translationally invariant systems. Our finite formula does not require a replica continuation or translational invariance. We also give the cut-specific compression and the statistical inverse and matching minimax bounds of Theorem~\ref{thm:rate}, including arbitrary fixed calibrated site errors. Principal-minor equivalence itself has been characterized in general matrix settings \cite{CGGR}; our result bypasses that reconstruction problem.
 
 \section{The signed polynomial identity}\label{sec:formula}
 
@@ -244,13 +244,15 @@ Indeed for $p_i>0$, $(\sqrt{\widehat p_i}-\sqrt{p_i})^2\le(\widehat p_i-p_i)^2/p
 
 \section{Matching lower bounds}\label{sec:lower}
 
-We construct a pair of physical states near a pure occupation baseline with a linear negativity contrast but a high-order count contrast. Orient the cut so $r_A=R$. For $m\ge3$ choose a simple cycle through all modes. Let $K_+,K_-$ be real symmetric with identical distinct diagonal entries, negative on $A$ and positive on $B$, and equal sufficiently small edge magnitudes $b>0$ on the cycle; flip the sign of one edge. Choose the diagonal magnitudes and $b$ so that the closed Gershgorin discs lie strictly inside pairwise disjoint real intervals contained in the respective sign half-lines. Each enlarged interval contains exactly one eigenvalue and its endpoints are nonroots. In particular $(K_\pm)_{AA}$ are negative definite and $(K_\pm)_{BB}$ positive definite. Set
+The occupation law is a determinantal point process. The signed cycle below adapts the construction of Urschel, Brunel, Moitra and Rigollet \cite[Lemma~2 and the inclusion--exclusion argument in Eq.~(3)]{UBMR}. Their diagonal is fixed at $1/2$. Here the diagonal approaches the cut-dependent projection $P_A$. We need both a linear PTR negativity contrast and a lower bound on the probabilities of rare readout cells.
+
+We construct a pair of physical states near a pure occupation baseline with a linear negativity contrast but a high-order count contrast. Orient the cut so $r_A=R$. For $m\ge3$ choose a simple cycle through all modes. Let $K_+,K_-$ be real symmetric with identical distinct diagonal entries, negative on $A$ and positive on $B$, and equal sufficiently small edge magnitudes $b>0$ on the cycle; flip the sign of one edge. Choose the diagonal magnitudes and $b$ so that the intersections of the closed Gershgorin discs with the real axis lie strictly inside pairwise disjoint real intervals contained in the respective sign half-lines. Each enlarged interval contains exactly one eigenvalue and its endpoints are nonroots. In particular $(K_\pm)_{AA}$ are negative definite and $(K_\pm)_{BB}$ positive definite. Set
 \[
  C_\pm(u)=P_A+uK_\pm,\qquad u>0 .
 \]
 For small $u$ these are physical with eigenvalues in $[c u,1-cu]$ for some $c>0$: apply block Schur complements to $C-cuI$ and $I-C-cuI$; one diagonal block stays near identity, the other is a positive multiple of $u$, and the cross correction is $O(u^2)$. Their Gaussian states are therefore well defined.
 
-A proper induced subgraph of the cycle is a forest, where a diagonal sign gauge realizes any edge sign change. Thus all proper principal minors of $C_\pm(u)$ agree. The full determinant differs by $\pm4 b^m u^m$, from the two oriented cycle permutations. Wick inclusion--exclusion for an exact occupied set $E$ gives
+A proper induced subgraph of the cycle is a forest, where a diagonal sign gauge realizes any edge sign change. Thus all proper principal minors of $C_\pm(u)$ agree. Each of the two oriented cycle permutations has a term of magnitude $(bu)^m$ and changes sign. Since the two terms have the same sign in each determinant, their combined contrast is $\pm4(bu)^m$. Wick inclusion--exclusion for an exact occupied set $E$ gives
 \begin{equation}\label{eq:cell}
  p_E=\sum_{T\supseteq E}(-1)^{|T|-|E|}\det C_T
      =(-1)^{m-|E|}\det(C-P_{E^c}).
@@ -277,7 +279,7 @@ At baseline $P_A$, the bad sites counted by $r_A$ can return either readout outc
 \]
 Indeed in $C-P_{E^c}$ the diagonal entries at nondefect sites have nonzero limits $\pm1$, and all defect rows and columns vanish at zero. The lowest-order determinant term is the principal $K_T$ minor times the nondefect diagonal signs; strict diagonal dominance ensures it is nonzero, and the probability sign makes the coefficient positive (a nonzero first Taylor coefficient of a probability on $u>0$ must be positive). The chosen true pattern produces $y$ with a fixed positive conditional probability: bad sites remain at baseline and admit either output, while a good defect site's matching defect output has positive probability. Thus every output cell is at least $c u^d\ge c u^{m-R}$, with finitely many cells and constants uniform over the pair.
 
-Readout linearity preserves the $O(u^m)$ cell contrasts. Therefore the squared Hellinger distance of the two output laws is at most $C u^{2m-(m-R)}=C u^{m+R}$. For $N$ independent observations choose $u=c_0 N^{-1/(m+R)}$ with sufficiently small fixed $c_0$; product Hellinger distance, hence total variation, stays bounded away from1. The two-point testing bound and the negativity gap $\Omega(u)$ prove the lower bound in Theorem~\ref{thm:rate}. It applies to the full occupation-record experiment, not merely the signed histogram.
+Readout linearity preserves the $O(u^m)$ cell contrasts. Therefore the squared Hellinger distance of the two output laws is at most $C u^{2m-(m-R)}=C u^{m+R}$. For $N$ independent observations choose $u=c_0 N^{-1/(m+R)}$ with sufficiently small fixed $c_0$; product Hellinger distance, hence total variation, stays bounded away from 1. The two-point testing bound and the negativity gap $\Omega(u)$ prove the lower bound in Theorem~\ref{thm:rate}. It applies to the full occupation-record experiment, not merely the signed histogram.
 
 Finally if any channel is noninvertible, its output bit is independent of the input. Pair that erased site with any site on the opposite side of the cut, and compare the number-conserving pure Slater state $(|10\rangle+|01\rangle)/\sqrt2$ with independent maximally mixed occupations on these two sites; pad others with identical product states. The un-erased site's occupation marginal agrees and the erased output is independent, so all observed distributions agree but the source PTR negativities differ. This completes Theorem~\ref{thm:rate}.
 
@@ -390,6 +392,8 @@ If erasures meet both sides, compare a coordinate product one-particle Slater st
 
 \subsection{Poisson--binomial reduction and upper bound}
 
+For a Slater determinant, extracting the reduced correlation spectrum from charge statistics is classical \cite[Supplemental Material, Eqs.~(2.4)--(2.8)]{Song}. We keep track of forced endpoint eigenvalues and analyze calibrated readout in the resulting finite product.
+
 Write $C=WW^*$ with $W$ an $m\times n$ isometry. The matrices $W_A^*W_A$ and $I-W_B^*W_B$ agree, so their spectrum has at least $l$ ones and $(n-m_A)_+$ zeros. Removing these forced values leaves $r$ eigenvalues $\lambda_j\in[0,1]$, with further endpoint values allowed. By \eqref{eq:fcs},
 \[
  S=N_A-l,\quad G_p(z)=\mathbb E z^S=\prod_{j=1}^r(1-\lambda_j+\lambda_j z).
@@ -449,6 +453,8 @@ For $N\ge2$, truncation of the integral below $1/N$ costs at most $(2\log g+12r)
 
 \subsection{Full-site matching lower bound}
 
+Here we use the signed-cycle principle of \cite[Lemma~2]{UBMR} on the bipartite support of an amplitude matrix. The occupation weights now involve squared minors.
+
 For $r\ge2$ choose real matrices $M_+=I+P$, $M_-=I+P'$ with $P$ the permutation of a single cycle on $r$ indices and $P'$ its one-entry sign flip. Their bipartite support graph is a single $2r$-cycle; every proper square submatrix is acyclic, and hence at most one nonzero matching occurs in its determinant. All proper square minor magnitudes agree, while the two full determinants are $1\pm(-1)^{r-1}$, one zero and the other magnitude two. Use graph Slater isometries
 \[
  W_\pm(t)=\binom{I_r}{tM_\pm}(I_r+t^2 M_\pm^*M_\pm)^{-1/2},
@@ -493,7 +499,9 @@ For centered even paired Gaussian states the $2m-1$ Majorana matching bases desc
 The main analytical proof is written, including the Gaussian-operator bridge, statistical minimax and primary-literature connections. An accompanying Lean~4.34.1 module \texttt{FermionicPencil.lean} verifies nine finite algebraic declarations: square completion, unsigned square difference, involutive root-pencil identity, cut involution, signed and unsigned row-scaled matrix pencils, determinant identity and the two inverse binary response equations. It was compiled with warnings as errors and replayed by the native kernel checker. The axiom audit reports the ordinary axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}, without \texttt{sorryAx}. This is not end-to-end machine verification of fermionic Fock semantics, the determinant-minor comparison, integrals, concentration, explicit estimator accuracy, calibration-robustness bounds, pure-state rank promise or two-point minimax arguments; those use the written proofs and standard cited results. The sharp minimax exponents are for fixed dimension and calibration. Equation~\eqref{eq:uniformmixed} provides an explicit dimension-uniform mixed global upper constant, not a dimension-uniform interior, pure-state or calibration-uncertainty assertion. Algorithmic bounds are arithmetic operation counts and certified rational evaluation, not roundoff guarantees for arbitrary floating-point inputs.
 
 \section*{Author contribution and assistance}
-The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies, emphasizing the role of symmetry. OpenAI ChatGPT assisted with mathematical development, formalization, computation and drafting; Google Gemini assisted with mathematical critique and refinement. This is a research preprint; it has not undergone journal peer review.
+The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies. The author emphasized the role of symmetry.
+
+OpenAI ChatGPT assisted with mathematical development, formalization, computation and drafting. In the original study, Google Gemini assisted with mathematical critique and refinement. This research preprint has not undergone journal peer review. OpenAI Codex assisted with this editorial revision.
 
 \begin{thebibliography}{10}
 \setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
@@ -505,6 +513,9 @@ The author contributed to problem selection, critical interrogation of intermedi
 \bibitem{IS} L. Inhester and K. Sch\"onhammer, Full counting statistics for noninteracting fermions: joint probability distributions, \emph{J. Phys.: Condens. Matter} \textbf{21}, 474209 (2009), arXiv:0904.1491.
 \bibitem{CGGR} A. Chatterjee, S. Ghosh, R. Gurjar and R. Raj, Characterizing and testing principal minor equivalence of matrices, arXiv:2410.01961 (2024).
 \bibitem{Rubin1} R. Rubin, Entangled measurements are necessary for optimal tomography of mixed fermionic Gaussian states and of bosonic Gaussian states near the vacuum, arXiv:2609.23189 (2026).
+\bibitem{UBMR} J. Urschel, V.-E. Brunel, A. Moitra and P. Rigollet, Learning determinantal point processes with moments and cycles, \emph{Proc. Mach. Learn. Res.} \textbf{70}, 3511--3520 (2017).
+\bibitem{Song} H. F. Song, S. Rachel, C. Flindt, I. Klich, N. Laflorencie and K. Le Hur, Bipartite fluctuations as a probe of many-body entanglement, \emph{Phys. Rev. B} \textbf{85}, 035409 (2012), arXiv:1109.1001.
+
 \bibitem{Rubin2} R. Rubin, Sample complexity of learning fermionic and bosonic Gaussian states with single-copy and entangled measurements, arXiv:2611.13428 (2026).
 \end{thebibliography}
 \end{document}
